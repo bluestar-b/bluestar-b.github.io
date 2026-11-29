@@ -119,6 +119,7 @@ function updateClock() {
     */
 
   const userVibe = getVibe(userHours);
+  /*
   document.getElementById("greeting").textContent = getGreeting(userVibe);
 
   const utc = userNow.getTime() + userNow.getTimezoneOffset() * 60000;
@@ -134,6 +135,7 @@ function updateClock() {
   }
 
   document.getElementById("compare").textContent = compareMsg;
+  */
 }
 
 function sleep(ms) {
@@ -164,7 +166,7 @@ document.addEventListener("keydown", async function (e) {
     (e.ctrlKey && e.key === "U")
   ) {
     console.log(
-      "%cmeow <3 stop peeking at my ass",
+      "%cmeow what are you doing?",
       "color: hotpink; font-size: 20px; font-weight: bold; background: black; padding: 5px; border-radius: 5px;",
     );
   }
