@@ -171,3 +171,32 @@ document.addEventListener("keydown", async function (e) {
     );
   }
 });
+
+const statusElement = document.getElementById("status-text");
+
+async function updateStatus() {
+  if (!statusElement) return;
+
+  try {
+    const response = await fetch("https://status.0x6d6163.fyi/api/status", {
+      cache: "no-store",
+    });
+    if (!response.ok)
+      throw new Error(`Status request failed: ${response.status}`);
+
+    const data = await response.json();
+    const status = Array.isArray(data) ? data[0] : (data.status ?? data);
+
+    const text = typeof status === "string" ? status : status?.text;
+    if (typeof text === "string" && text.trim()) {
+      statusElement.textContent = text.trim();
+      if (status?.created_at) {
+        statusElement.title = `Updated ${new Date(status.created_at).toLocaleString()}`;
+      }
+    }
+  } catch (error) {
+    console.warn("Could not load status:", error);
+  }
+}
+
+updateStatus();

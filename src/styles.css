@@ -8,6 +8,25 @@
   border-radius: 2px;
 }
 
+.text-bg {
+  font-weight: bold;
+  padding-left: 0.125rem; /* 2px */
+  padding-right: 0.125rem; /* 2px */
+  border-radius: 2px;
+}
+
+.name {
+  background-color: #262eff;
+}
+
+.enby {
+  background-color: #55505b;
+}
+
+.aroace {
+  background-color: #202124;
+}
+
 ul {
   list-style: none;
   padding-left: 0;
@@ -44,7 +63,7 @@ li {
   list-style: none;
 }
 
-#greeting {
+#status-text {
   color: #e1ebef;
   background: #024997;
   display: inline-block;
@@ -186,10 +205,10 @@ h2 {
 
 p:hover,
 li:hover,
-span:hover,
 h1:hover,
 h2:hover,
-h3:hover {
+h3:hover,
+div:hover {
   background: #333333;
 }
 
